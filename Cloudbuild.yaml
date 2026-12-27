@@ -1,4 +1,8 @@
-- name: 'python:3.12'
-  entrypoint: 'bash'
-  args: ['-c', 'python -m pip install --user pandas && python pipeline.py']
-  
+steps:
+  - name: 'python:3.12'
+    dir: '/workspace'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        python -m pip install --no-cache-dir pandas requests yfinance google-cloud-bigquery pyarrow && python pipeline.py
