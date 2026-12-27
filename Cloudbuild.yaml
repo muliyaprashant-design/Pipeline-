@@ -1,5 +1,7 @@
-steps:
-  - name: 'python:3.12'
-    dir: '/workspace'
-    entrypoint: 'python'
-    args: ['pipeline.py']
+- name: 'python:3.12'
+  entrypoint: 'pip'
+  args: ['install', 'pandas']
+- name: 'python:3.12'
+  dir: '/workspace'
+  entrypoint: 'python'
+  args: ['pipeline.py']
